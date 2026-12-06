@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08060d">
+<title>NITRO — تجربه‌ای متفاوت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+:root{--bg:#08060d;--panel:#110d19;--panel2:#171020;--purple:#a855f7;--violet:#7c3aed;--pink:#d946ef;--muted:#a79ab5;--line:rgba(196,139,255,.16);--white:#f8f4ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Vazirmatn',Tahoma,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 75% 5%,rgba(124,58,237,.22),transparent 35%),radial-gradient(ellipse at 8% 45%,rgba(217,70,239,.12),transparent 32%),linear-gradient(180deg,#09060f,#08060d 55%,#0b0712)}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:10;background:rgba(8,6,13,.55);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:3px;font-size:23px}
+.mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#c084fc,#6d28d9 65%,#32105e);box-shadow:0 0 28px rgba(168,85,247,.38),inset 0 1px 1px #ffffff80}
+.mark svg{width:25px;height:25px}
+.brand span{background:linear-gradient(90deg,#fff,#d8b4fe 65%,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:30px;color:#c5b9d1;font-size:13px}
+nav a:hover{color:#fff}
+.navbtn,.btn{border:1px solid rgba(192,132,252,.38);background:linear-gradient(120deg,#9333ea,#6d28d9);box-shadow:0 8px 30px rgba(124,58,237,.25);padding:11px 20px;border-radius:12px;font-size:13px;font-weight:700;transition:.25s}
+.navbtn:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(168,85,247,.42)}
+.hero{min-height:660px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:45px;padding:70px 0 95px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--line);border-radius:100px;color:#d8b4fe;background:rgba(168,85,247,.07);font-size:11px;letter-spacing:.3px}
+.dot{width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 12px #c084fc;animation:pulse 1.8s infinite}
+h1{font-size:clamp(42px,6vw,74px);line-height:1.25;margin:24px 0 18px;font-weight:900;letter-spacing:-2px}
+.grad{background:linear-gradient(100deg,#f5eaff 5%,#d8b4fe 42%,#a855f7 75%,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:520px;color:#b9adc5;line-height:2.2;font-size:15px;margin:0 0 30px}
+.actions{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.btn.secondary{background:rgba(255,255,255,.035);box-shadow:none;border-color:rgba(255,255,255,.15);color:#eee4f7}
+.micro{margin-top:24px;color:#8e829b;font-size:11px}
+.visual{height:460px;position:relative;display:grid;place-items:center;perspective:900px}
+.orbit{position:absolute;width:390px;height:390px;border:1px solid rgba(192,132,252,.2);border-radius:50%;transform:rotateX(68deg);box-shadow:0 0 60px rgba(147,51,234,.09);animation:orbit 18s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(217,70,239,.17);border-radius:50%;inset:28px}
+.orbit:after{inset:65px;border-color:rgba(192,132,252,.15)}
+.core{width:245px;height:285px;position:relative;display:grid;place-items:center;border:1px solid rgba(216,180,254,.35);border-radius:38px;background:linear-gradient(145deg,rgba(168,85,247,.22),rgba(22,12,35,.75) 55%,rgba(217,70,239,.12));box-shadow:0 0 90px rgba(147,51,234,.3),inset 0 0 55px rgba(168,85,247,.12);transform:rotateY(-12deg) rotateX(5deg);animation:float 6s ease-in-out infinite;backdrop-filter:blur(12px)}
+.core:before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.09);border-radius:29px}
+.core svg{width:130px;filter:drop-shadow(0 0 22px rgba(192,132,252,.9))}
+.core-label{position:absolute;bottom:28px;font-size:20px;letter-spacing:7px;font-weight:900;background:linear-gradient(90deg,#fff,#c084fc);-webkit-background-clip:text;color:transparent}
+.glow{position:absolute;width:300px;height:300px;border-radius:50%;background:#7c3aed;filter:blur(110px);opacity:.28;animation:breathe 5s ease-in-out infinite}
+.float-tag{position:absolute;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(19,12,29,.78);backdrop-filter:blur(12px);color:#e9d5ff;font-size:11px;box-shadow:0 15px 40px #0005;animation:float 5s ease-in-out infinite}
+.tag1{top:70px;right:0}.tag2{bottom:68px;left:0;animation-delay:-2s}
+.section{padding:80px 0}
+.section-head{text-align:center;margin-bottom:38px}
+.kicker{color:#c084fc;font-size:11px;letter-spacing:2px;font-weight:700}
+h2{font-size:clamp(27px,4vw,39px);margin:10px 0 12px}
+.sub{color:var(--muted);font-size:13px;line-height:2}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(28,18,42,.92),rgba(13,10,19,.9));overflow:hidden;transition:.3s}
+.card:before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(168,85,247,.1),transparent 45%);pointer-events:none}
+.card:hover{transform:translateY(-8px);border-color:rgba(192,132,252,.48);box-shadow:0 20px 55px #0006,0 0 35px rgba(124,58,237,.12)}
+.card-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;background:rgba(168,85,247,.13);color:#d8b4fe;font-size:22px;border:1px solid var(--line)}
+.card h3{margin:18px 0 8px;font-size:17px}
+.card p{color:#a99bb7;font-size:12px;line-height:2;margin:0}
+.plan{padding:28px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,#171020,#0e0a15);position:relative;overflow:hidden}
+.plan.featured{border-color:rgba(192,132,252,.6);box-shadow:0 0 45px rgba(124,58,237,.13)}
+.plan .pill{display:inline-block;color:#e9d5ff;background:rgba(168,85,247,.16);border:1px solid var(--line);border-radius:100px;padding:5px 11px;font-size:10px}
+.plan h3{font-size:19px;margin:17px 0 8px}
+.price{font-size:24px;font-weight:800;margin:20px 0 5px;color:#e9d5ff}
+.price small{font-size:11px;color:#9e91aa;font-weight:400}
+.plan ul{list-style:none;padding:0;margin:20px 0;color:#b8acc4;font-size:12px;line-height:2.6}
+.plan li:before{content:"✦";color:#c084fc;margin-left:9px}
+.plan .btn{display:block;text-align:center;margin-top:18px}
+.note{font-size:10px;color:#84778f;margin-top:16px;text-align:center}
+.cta{border:1px solid rgba(192,132,252,.25);border-radius:28px;padding:48px 25px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(147,51,234,.22),transparent 65%),#110c19;position:relative;overflow:hidden}
+.cta h2{margin-top:0}
+footer{padding:30px 0;border-top:1px solid var(--line);color:#83768f;font-size:11px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s ease}
+.reveal.show{opacity:1;transform:none}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px #c084fc}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -13px}}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(360deg)}}
+@keyframes breathe{50%{opacity:.42;transform:scale(1.18)}}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;text-align:center;padding:65px 0 35px;gap:10px}.lead{margin-right:auto;margin-left:auto}.actions{justify-content:center}.visual{height:390px}.orbit{width:310px;height:310px}.core{width:205px;height:245px}.tag1{right:2%}.tag2{left:2%}.cards{grid-template-columns:1fr}.section{padding:60px 0}.wrap{width:min(100% - 30px,600px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+<a class="brand" href="#"><div class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M37 5 15 35h14l-3 24 24-34H35l2-20Z" fill="white"/></svg></div><span>NITRO</span></a>
+<nav><a href="#features">ویژگی‌ها</a><a href="#plans">اشتراک‌ها</a><a href="#support">پشتیبانی</a></nav>
+<a class="navbtn" href="https://t.me/NitroNet_vip_bot">ورود به ربات</a>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="hero-copy reveal">
+<div class="eyebrow"><span class="dot"></span> تجربه‌ای متفاوت از NITRO</div>
+<h1>فراتر از<br><span class="grad">یک اتصال</span></h1>
+<p class="lead">به فضای اختصاصی NITRO خوش آمدید؛ جایی برای انتخاب سرویس موردنظرتان با تجربه‌ای ساده، شفاف و پشتیبانی در دسترس.</p>
+<div class="actions"><a class="btn" href="#plans">مشاهده اشتراک‌ها <span>←</span></a><a class="btn secondary" href="https://t.me/NitroNet_vip_bot">ورود به ربات</a></div>
+<div class="micro">NITRO · طراحی‌شده برای تجربه‌ای مدرن</div>
+</div>
+<div class="visual reveal"><div class="glow"></div><div class="orbit"></div><div class="core">
+<svg viewBox="0 0 120 140" fill="none"><path d="M74 8 19 77h35l-8 55 56-77H67l7-47Z" fill="url(#g)" stroke="#F3E8FF" stroke-width="2"/><defs><linearGradient id="g" x1="20" y1="8" x2="105" y2="130"><stop stop-color="#fff"/><stop offset=".45" stop-color="#D8B4FE"/><stop offset="1" stop-color="#9333EA"/></linearGradient></defs></svg>
+<div class="core-label">NITRO</div></div><div class="float-tag tag1">✦ کیفیت در طراحی</div><div class="float-tag tag2">◈ پشتیبانی از طریق ربات</div></div>
+</section>
+<section class="section wrap" id="features"><div class="section-head reveal"><div class="kicker">WHY NITRO</div><h2>تجربه‌ای ساده، با ظاهری متفاوت</h2><p class="sub">تمام مسیر انتخاب و پیگیری سرویس، با تمرکز بر سادگی و دسترسی طراحی شده است.</p></div>
+<div class="cards">
+<div class="card reveal"><div class="card-icon">✧</div><h3>انتخاب شفاف</h3><p>مشخصات و جزئیات هر اشتراک را پیش از ثبت درخواست بررسی کنید.</p></div>
+<div class="card reveal"><div class="card-icon">◈</div><h3>دسترسی آسان</h3><p>برای مشاهده سرویس‌ها و ثبت درخواست، مستقیماً وارد ربات رسمی شوید.</p></div>
+<div class="card reveal"><div class="card-icon">⌁</div><h3>پشتیبانی در دسترس</h3><p>برای پرسش‌ها و پیگیری درخواست خود از مسیر پشتیبانی استفاده کنید.</p></div>
+</div></section>
+<section class="section wrap" id="plans"><div class="section-head reveal"><div class="kicker">MEMBERSHIPS</div><h2>پلن‌های NITRO</h2><p class="sub">جزئیات و قیمت‌ها را از ربات رسمی دریافت کنید.</p></div>
+<div class="cards">
+<div class="plan reveal"><span class="pill">STARTER</span><h3>پلن پایه</h3><p class="sub">برای شروع و آشنایی با سرویس‌ها</p><div class="price">مشاهده قیمت <small>در ربات</small></div><ul><li>مشاهده جزئیات اشتراک</li><li>ثبت درخواست از ربات</li><li>امکان ارتباط با پشتیبانی</li></ul><a class="btn secondary" href="https://t.me/NitroNet_vip_bot">مشاهده در ربات</a></div>
+<div class="plan featured reveal"><span class="pill">POPULAR</span><h3>پلن حرفه‌ای</h3><p class="sub">انتخابی برای کاربران پرمصرف</p><div class="price">مشاهده قیمت <small>در ربات</small></div><ul><li>مشاهده جزئیات اشتراک</li><li>ثبت درخواست از ربات</li><li>امکان ارتباط با پشتیبانی</li></ul><a class="btn" href="https://t.me/NitroNet_vip_bot">مشاهده در ربات</a></div>
+<div class="plan reveal"><span class="pill">PREMIUM</span><h3>پلن ویژه</h3><p class="sub">برای انتخاب سرویس ویژه</p><div class="price">مشاهده قیمت <small>در ربات</small></div><ul><li>مشاهده جزئیات اشتراک</li><li>ثبت درخواست از ربات</li><li>امکان ارتباط با پشتیبانی</li></ul><a class="btn secondary" href="https://t.me/NitroNet_vip_bot">مشاهده در ربات</a></div>
+</div><p class="note">قیمت‌ها و مشخصات نهایی باید مطابق سرویس‌های واقعی شما تکمیل شوند.</p></section>
+<section class="section wrap" id="support"><div class="cta reveal"><div class="kicker">GET STARTED</div><h2>آماده‌ای NITRO را ببینی؟</h2><p class="sub">برای مشاهده اطلاعات به‌روز و ثبت درخواست، وارد ربات رسمی NITRO شو.</p><a class="btn" href="https://t.me/NitroNet_vip_bot">ورود به ربات NITRO ←</a></div></section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#" style="font-size:17px"><div class="mark" style="width:32px;height:32px;border-radius:10px"><svg viewBox="0 0 64 64" fill="none"><path d="M37 5 15 35h14l-3 24 24-34H35l2-20Z" fill="white"/></svg></div><span>NITRO</span></a><span>© 2026 NITRO · تمامی حقوق محفوظ است</span><a href="https://t.me/NitroNet_vip_bot">ربات رسمی</a></div></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body></html>
